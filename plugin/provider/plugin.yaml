@@ -1,0 +1,5 @@
+name: quota-router-provider
+kind: model-provider
+version: 1.0.0
+description: Cached quota, subscription-aware cost, exhaustion classification and Bailian OAuth refresh for four providers
+author: quota-router

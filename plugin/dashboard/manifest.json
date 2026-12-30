@@ -1,0 +1,10 @@
+{
+  "name": "quota-router",
+  "label": "成本中心",
+  "description": "四家订阅额度、用量估值、真实现金支出与调用链决策审计，三层不混算",
+  "icon": "Activity",
+  "version": "1.3.0",
+  "tab": { "path": "/quota-router", "hidden": false },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

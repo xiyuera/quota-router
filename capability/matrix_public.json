@@ -1,0 +1,2070 @@
+{
+  "generated_at": "2026-12-30T13:40:24+08:00",
+  "schema_note": "dimensions = Artificial Analysis Intelligence Index v5.1.1 individual evaluations (9 dims, no aggregation).",
+  "snapshot_dates": {
+    "retrieved_at": "2026-12-30",
+    "aa_intelligence_index": "v5.1.1"
+  },
+  "sources": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1.1 Methodology",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "date": "2026-12-30",
+      "kind": "third_party_methodology"
+    }
+  ],
+  "models": {
+    "kimi-k3.2-flash": {
+      "aliases_in_leaderboards": [
+        "Kimi K3.2 Flash (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 62.35,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 75.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 49.0,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 30.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 58.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 37.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 10.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 46.94,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 39.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1772.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "DesignArena 无该模型公开分"
+        }
+      },
+      "limits": {
+        "context_window": 1048576,
+        "max_output": 1048576,
+        "pricing": {
+          "input_per_m": 0.3,
+          "output_per_m": 1.2,
+          "cache_hit_per_m": 0.006,
+          "currency": "USD",
+          "note": "API 仅按量，无 API 订阅；缓存写入 5m=0.30、1h=0.60 美元/MTok，价格未含税；Kimi membership/Kimi Code 是不同产品，不能当作本 API 模型价"
+        },
+        "tps": null,
+        "supports_tools": true,
+        "api_shape": "OpenAI SDK / Chat Completions，base_url=https://api.moonshot.ai/v1",
+        "context_note": "官方 K3 系列上下文 1,048,576；max_completion_tokens 默认 131072、可设至 1048576",
+        "source_urls": [
+          "https://platform.kimi.ai/docs/pricing/chat",
+          "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+        ]
+      }
+    },
+    "kimi-k3.1-pro": {
+      "aliases_in_leaderboards": [
+        "kimi-k3.1-pro",
+        "Kimi K3.1 Pro (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 58.05,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 73.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 50.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 25.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 69.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 34.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 5.0,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 53.51,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 37.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1682.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": 61.5,
+          "scale": "0-100",
+          "source": "SuperCLUE（DataLearner 收录）",
+          "source_url": "https://www.datalearner.com/benchmarks/superclue",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "SuperCLUE"
+        },
+        "design": {
+          "score": 1377.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1048576,
+        "max_output": 1048576,
+        "pricing": {
+          "input_per_m": 2.0,
+          "output_per_m": 10.0,
+          "cache_hit_per_m": 0.2,
+          "currency": "USD",
+          "note": "API 仅按量，无 API 订阅；缓存写入 5m=2.00、1h=4.00 美元/MTok；Batch 为标准价60%；价格未含税；Kimi membership/Kimi Code 是不同产品"
+        },
+        "tps": 34.8706802536879,
+        "supports_tools": true,
+        "api_shape": "OpenAI SDK / Chat Completions，base_url=https://api.moonshot.ai/v1",
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方 K3 系列上下文 1,048,576；max_completion_tokens 默认 131072、可设至 1048576",
+        "source_urls": [
+          "https://platform.kimi.ai/docs/pricing/chat",
+          "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
+          "https://artificialanalysis.ai/models/kimi-k3-1-pro"
+        ]
+      }
+    },
+    "minimax-m3.1-flash": {
+      "aliases_in_leaderboards": [
+        "minimax-m3.1-flash",
+        "MiniMax-M3.1-Flash"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 48.55,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 67.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "frontier_code": {
+          "score": 20.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 25.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 3.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "omniscience": {
+          "score": 32.15,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 28.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1582.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "DesignArena 无该模型公开分"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": null,
+        "pricing": {
+          "input_per_m": 0.15,
+          "output_per_m": 0.6,
+          "cache_hit_per_m": 0.015,
+          "currency": "USD",
+          "note": "MiniMax 官方标准按量价；Prompt caching Read=0.015 美元/百万 tokens。M Plan 是配额订阅，不等于模型 token 单价。"
+        },
+        "tps": 151.525087882497,
+        "supports_tools": true,
+        "api_shape": null,
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "MiniMax 官方 Models 页面写 1M context window；最大输出未在该页给出",
+        "source_urls": [
+          "https://platform.minimax.io/docs/guides/models-intro",
+          "https://platform.minimax.io/docs/pricing/overview"
+        ],
+        "supports_tools_note": "本地工具契约测试：2026-12-28 在网关容器内对 /v1/chat/completions 发带 1 个 function tool 的最小请求（max_tokens=256，tool_choice=auto），HTTP 200 且返回 tool_calls（function.name=read_file，arguments 合法），finish_reason=tool_calls。脚本：internal-contract-test (not shipped)",
+        "supports_tools_source": "local_contract_test",
+        "supports_tools_date": "2026-12-28"
+      }
+    },
+    "minimax-m4": {
+      "aliases_in_leaderboards": [
+        "minimax-m4",
+        "MiniMax-M4 (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 56.15,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 71.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 35.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 32.9,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 58.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 46.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 4.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 46.78,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 43.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1735.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": 1379.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": null,
+        "pricing": {
+          "input_per_m": 0.8,
+          "output_per_m": 3.1,
+          "cache_hit_per_m": 0.05,
+          "currency": "USD",
+          "note": "MiniMax 官方标准按量价；Prompt caching Read=0.05 美元/百万 tokens。Highspeed=1.60/6.20/0.10；美国合作方托管=1.20/4.65/0.075，均不写入主字段。"
+        },
+        "tps": 79.1023116090759,
+        "supports_tools": true,
+        "api_shape": null,
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "MiniMax 官方 Models 页面写 1M context window；最大输出未在该页给出",
+        "source_urls": [
+          "https://platform.minimax.io/docs/guides/models-intro",
+          "https://platform.minimax.io/docs/pricing/overview"
+        ],
+        "supports_tools_note": "本地工具契约测试：2026-12-28 在网关容器内对 /v1/chat/completions 发带 1 个 function tool 的最小请求（max_tokens=256，tool_choice=auto），HTTP 200 且返回 tool_calls（function.name=read_file，arguments 合法），finish_reason=tool_calls。脚本：internal-contract-test (not shipped)",
+        "supports_tools_source": "local_contract_test",
+        "supports_tools_date": "2026-12-28"
+      }
+    },
+    "qwen3.8-flash": {
+      "aliases_in_leaderboards": [],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "automation_bench": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "gdp_pdf": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "frontier_code": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "terminal_bench": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "tb_science": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "frontier_physics": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "omniscience": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分：缺 omniscience_accuracy、omniscience_non_hallucination"
+        },
+        "hle_diamond": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "webdev": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "LMArena WebDev 无该模型公开分"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "DesignArena 无该模型公开分"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": 131072,
+        "pricing": {
+          "input_per_m": 0.8,
+          "output_per_m": 2.7,
+          "cache_hit_per_m": 0.1,
+          "currency": "CNY",
+          "note": "华北2（北京）原价，每百万 tokens；显式缓存创建 1.25 元、显式缓存命中 0.1 元；其他地域价格不同"
+        },
+        "tps": null,
+        "supports_tools": true,
+        "api_shape": "OpenAI 与 Anthropic 主流接口协议（官方模型卡概述）",
+        "context_note": "官方：最大输入 991808；思考模式最大输入 983616；非思考/思考最大输出均 131072；最大思维链 262144",
+        "source_urls": [
+          "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
+        ]
+      }
+    },
+    "qwen4-35b-a3b": {
+      "aliases_in_leaderboards": [
+        "qwen4-35b-a3b",
+        "Qwen4 35B A3B (Xhigh)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 49.45,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 49.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 31.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 16.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 21.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 5.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 2.0,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 39.14,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 11.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1564.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": 1296.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": 262144,
+        "pricing": {
+          "input_per_m": 0.4,
+          "output_per_m": 2.4,
+          "cache_hit_per_m": 0.02,
+          "currency": "CNY",
+          "note": "华北2（北京）原价，每百万 tokens；显式缓存创建 5m=0.5、1h=0.8 元；其他地域价格不同"
+        },
+        "tps": 93.2735327492063,
+        "supports_tools": true,
+        "api_shape": null,
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方：非思考最大输入 991K、最大输出 128K；思考最大输入 983K、最大输出 256K；同一请求输入输出不能同时达到各自上限",
+        "source_urls": [
+          "https://help.aliyun.com/zh/model-studio/qwen4-35b-a3b"
+        ]
+      }
+    },
+    "qwen4-max": {
+      "aliases_in_leaderboards": [
+        "qwen4-max",
+        "Qwen4 Max"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 58.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 73.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 35.0,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 26.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 49.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 23.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 2.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 52.99,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 44.9,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1734.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": 61.6,
+          "scale": "0-100",
+          "source": "SuperCLUE（DataLearner 收录）",
+          "source_url": "https://www.datalearner.com/benchmarks/superclue",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "SuperCLUE"
+        },
+        "design": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "DesignArena 无该模型公开分"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": 262144,
+        "pricing": {
+          "input_per_m": 10,
+          "output_per_m": 30,
+          "cache_hit_per_m": null,
+          "currency": "CNY",
+          "note": "华北2（北京）原价，0<输入Token≤1M；Batch File 输入5/输出15元；缓存有折扣但本页未给出可结构化数值，故 cache_hit_per_m=null"
+        },
+        "tps": 82.5435819270339,
+        "supports_tools": true,
+        "api_shape": "OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、DashScope",
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方：非思考最大输入 991808、最大输出 131072；思考最大输入 983616、最大输出 262144；默认 max_completion_tokens=131072（非思考）/262144（思考）",
+        "source_urls": [
+          "https://help.aliyun.com/zh/model-studio/qwen4-max"
+        ]
+      }
+    },
+    "deepseek-v4.1-flash-1214": {
+      "aliases_in_leaderboards": [
+        "deepseek-v4.1-flash-1214",
+        "DeepSeek V4.1 Flash 1214 (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 56.55,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 75.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 38.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 28.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 55.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 41.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 3.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 37.79,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 33.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1695.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": 71.8,
+          "scale": "0-100",
+          "source": "SuperCLUE（DataLearner 收录）",
+          "source_url": "https://www.datalearner.com/benchmarks/superclue",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "SuperCLUE"
+        },
+        "design": {
+          "score": 1363.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": 393216,
+        "pricing": {
+          "input_per_m": 0.3,
+          "output_per_m": 1.2,
+          "cache_hit_per_m": 0.006,
+          "currency": "USD",
+          "note": "主字段为 PEAK；OFF-PEAK 全部半价。峰时：UTC 周一至周五 01:00-04:00、06:00-10:00（中国法定节假日除外）；其余时段、周末及中国法定节假日全天为谷时。上下文 1M，最大输出 384K。 Flash 谷时：缓存命中0.003、缓存未命中输入0.15、输出0.6 美元/百万 tokens；并发上限2500。"
+        },
+        "tps": 219.665764256416,
+        "supports_tools": true,
+        "api_shape": "OpenAI Format、Anthropic Format、Responses API；model=deepseek-flash，当前版本 DeepSeek-V4.1-Flash-1214",
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方写 1M / MAX OUTPUT 384K；max_output 按 384×1024 结构化",
+        "source_urls": [
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ]
+      }
+    },
+    "deepseek-v4-pro": {
+      "aliases_in_leaderboards": [
+        "DeepSeek V4 Pro 0813 (Max)",
+        "DeepSeek-V4-Pro-0813"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 37.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 52.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "frontier_code": {
+          "score": 17.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 14.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 5.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "omniscience": {
+          "score": 32.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 19.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1582.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": 1274.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": 393216,
+        "pricing": {
+          "input_per_m": 1.32,
+          "output_per_m": 3.96,
+          "cache_hit_per_m": 0.044,
+          "currency": "USD",
+          "note": "主字段为 PEAK；OFF-PEAK 全部半价。峰时：UTC 周一至周五 01:00-04:00、06:00-10:00（中国法定节假日除外）；其余时段、周末及中国法定节假日全天为谷时。上下文 1M，最大输出 384K。 Pro 谷时：缓存命中0.022、缓存未命中输入0.66、输出1.98 美元/百万 tokens；并发上限500。"
+        },
+        "tps": 77.0001740701429,
+        "supports_tools": true,
+        "api_shape": "OpenAI Format、Anthropic Format、Responses API；model=deepseek-v4-pro；版本 DeepSeek-V4-Pro-0813",
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方写 1M / MAX OUTPUT 384K；max_output 按 384×1024 结构化；版本 DeepSeek-V4-Pro-0813",
+        "source_urls": [
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ]
+      }
+    },
+    "k3.2-flash": {
+      "aliases_in_leaderboards": [
+        "Kimi K3.2 Flash (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 62.35,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 75.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 49.0,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 30.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 58.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 37.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 10.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 46.94,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 39.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1772.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "DesignArena 无该模型公开分"
+        }
+      },
+      "limits": {
+        "context_window": 1048576,
+        "max_output": 1048576,
+        "pricing": {
+          "input_per_m": 0.3,
+          "output_per_m": 1.2,
+          "cache_hit_per_m": 0.006,
+          "currency": "USD",
+          "note": "API 仅按量，无 API 订阅；缓存写入 5m=0.30、1h=0.60 美元/MTok，价格未含税；Kimi membership/Kimi Code 是不同产品，不能当作本 API 模型价"
+        },
+        "tps": null,
+        "supports_tools": true,
+        "api_shape": "OpenAI SDK / Chat Completions，base_url=https://api.moonshot.ai/v1",
+        "context_note": "官方 K3 系列上下文 1,048,576；max_completion_tokens 默认 131072、可设至 1048576",
+        "source_urls": [
+          "https://platform.kimi.ai/docs/pricing/chat",
+          "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+        ]
+      }
+    },
+    "k3.1-pro": {
+      "aliases_in_leaderboards": [
+        "kimi-k3.1-pro",
+        "Kimi K3.1 Pro (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 58.05,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 73.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 50.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 25.5,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 69.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 34.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 5.0,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 53.51,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 37.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1682.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": 61.5,
+          "scale": "0-100",
+          "source": "SuperCLUE（DataLearner 收录）",
+          "source_url": "https://www.datalearner.com/benchmarks/superclue",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "SuperCLUE"
+        },
+        "design": {
+          "score": 1377.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1048576,
+        "max_output": 1048576,
+        "pricing": {
+          "input_per_m": 2.0,
+          "output_per_m": 10.0,
+          "cache_hit_per_m": 0.2,
+          "currency": "USD",
+          "note": "API 仅按量，无 API 订阅；缓存写入 5m=2.00、1h=4.00 美元/MTok；Batch 为标准价60%；价格未含税；Kimi membership/Kimi Code 是不同产品"
+        },
+        "tps": 34.8706802536879,
+        "supports_tools": true,
+        "api_shape": "OpenAI SDK / Chat Completions，base_url=https://api.moonshot.ai/v1",
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方 K3 系列上下文 1,048,576；max_completion_tokens 默认 131072、可设至 1048576",
+        "source_urls": [
+          "https://platform.kimi.ai/docs/pricing/chat",
+          "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
+          "https://artificialanalysis.ai/models/kimi-k3-1-pro"
+        ]
+      }
+    },
+    "MiniMax-M3.1-Flash": {
+      "aliases_in_leaderboards": [
+        "minimax-m3.1-flash",
+        "MiniMax-M3.1-Flash"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 48.55,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 67.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "frontier_code": {
+          "score": 20.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 25.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 3.3,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "AA 无该评测公开分"
+        },
+        "omniscience": {
+          "score": 32.15,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 28.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1582.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "DesignArena 无该模型公开分"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": null,
+        "pricing": {
+          "input_per_m": 0.15,
+          "output_per_m": 0.6,
+          "cache_hit_per_m": 0.015,
+          "currency": "USD",
+          "note": "MiniMax 官方标准按量价；Prompt caching Read=0.015 美元/百万 tokens。M Plan 是配额订阅，不等于模型 token 单价。"
+        },
+        "tps": 151.525087882497,
+        "supports_tools": true,
+        "api_shape": null,
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "MiniMax 官方 Models 页面写 1M context window；最大输出未在该页给出",
+        "source_urls": [
+          "https://platform.minimax.io/docs/guides/models-intro",
+          "https://platform.minimax.io/docs/pricing/overview"
+        ],
+        "supports_tools_note": "本地工具契约测试：2026-12-28 在网关容器内对 /v1/chat/completions 发带 1 个 function tool 的最小请求（max_tokens=256，tool_choice=auto），HTTP 200 且返回 tool_calls（function.name=read_file，arguments 合法），finish_reason=tool_calls。脚本：internal-contract-test (not shipped)",
+        "supports_tools_source": "local_contract_test",
+        "supports_tools_date": "2026-12-28"
+      }
+    },
+    "MiniMax-M4": {
+      "aliases_in_leaderboards": [
+        "minimax-m4",
+        "MiniMax-M4 (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 56.15,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 71.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 35.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 32.9,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 58.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 46.2,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 4.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 46.78,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 43.7,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1735.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": null,
+          "scale": null,
+          "source": null,
+          "source_url": null,
+          "date": null,
+          "confidence": "missing",
+          "note": "SuperCLUE 暂无该模型公开分"
+        },
+        "design": {
+          "score": 1379.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": null,
+        "pricing": {
+          "input_per_m": 0.8,
+          "output_per_m": 3.1,
+          "cache_hit_per_m": 0.05,
+          "currency": "USD",
+          "note": "MiniMax 官方标准按量价；Prompt caching Read=0.05 美元/百万 tokens。Highspeed=1.60/6.20/0.10；美国合作方托管=1.20/4.65/0.075，均不写入主字段。"
+        },
+        "tps": 79.1023116090759,
+        "supports_tools": true,
+        "api_shape": null,
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "MiniMax 官方 Models 页面写 1M context window；最大输出未在该页给出",
+        "source_urls": [
+          "https://platform.minimax.io/docs/guides/models-intro",
+          "https://platform.minimax.io/docs/pricing/overview"
+        ],
+        "supports_tools_note": "本地工具契约测试：2026-12-28 在网关容器内对 /v1/chat/completions 发带 1 个 function tool 的最小请求（max_tokens=256，tool_choice=auto），HTTP 200 且返回 tool_calls（function.name=read_file，arguments 合法），finish_reason=tool_calls。脚本：internal-contract-test (not shipped)",
+        "supports_tools_source": "local_contract_test",
+        "supports_tools_date": "2026-12-28"
+      }
+    },
+    "deepseek-flash": {
+      "aliases_in_leaderboards": [
+        "deepseek-v4.1-flash-1214",
+        "DeepSeek V4.1 Flash 1214 (Max)"
+      ],
+      "dimensions": {
+        "aa_briefcase": {
+          "score": 56.55,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Briefcase v1.1"
+        },
+        "automation_bench": {
+          "score": 75.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AutomationBench-AA v1.5"
+        },
+        "gdp_pdf": {
+          "score": 38.8,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "GDP.pdf v1.1"
+        },
+        "frontier_code": {
+          "score": 28.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierCode-AA 2.0"
+        },
+        "terminal_bench": {
+          "score": 55.6,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench 4.1"
+        },
+        "tb_science": {
+          "score": 41.4,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "Terminal-Bench-Science 0.1"
+        },
+        "frontier_physics": {
+          "score": 3.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "FrontierPhysics"
+        },
+        "omniscience": {
+          "score": 37.79,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "AA-Omniscience v1.1"
+        },
+        "hle_diamond": {
+          "score": 33.1,
+          "scale": "0-100",
+          "source": "Artificial Analysis",
+          "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "HLE-Diamond"
+        },
+        "webdev": {
+          "score": 1695.0,
+          "scale": "Elo",
+          "source": "LMArena WebDev",
+          "source_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "LMArena WebDev"
+        },
+        "cn": {
+          "score": 71.8,
+          "scale": "0-100",
+          "source": "SuperCLUE（DataLearner 收录）",
+          "source_url": "https://www.datalearner.com/benchmarks/superclue",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "SuperCLUE"
+        },
+        "design": {
+          "score": 1363.0,
+          "scale": "Elo",
+          "source": "DesignArena",
+          "source_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+          "date": "2026-12-30",
+          "confidence": "third_party",
+          "metric": "DesignArena Website"
+        }
+      },
+      "limits": {
+        "context_window": 1000000,
+        "max_output": 393216,
+        "pricing": {
+          "input_per_m": 0.3,
+          "output_per_m": 1.2,
+          "cache_hit_per_m": 0.006,
+          "currency": "USD",
+          "note": "主字段为 PEAK；OFF-PEAK 全部半价。峰时：UTC 周一至周五 01:00-04:00、06:00-10:00（中国法定节假日除外）；其余时段、周末及中国法定节假日全天为谷时。上下文 1M，最大输出 384K。 Flash 谷时：缓存命中0.003、缓存未命中输入0.15、输出0.6 美元/百万 tokens；并发上限2500。"
+        },
+        "tps": 219.665764256416,
+        "supports_tools": true,
+        "api_shape": "OpenAI Format、Anthropic Format、Responses API；model=deepseek-flash，当前版本 DeepSeek-V4.1-Flash-1214",
+        "tps_note": "AA 端到端输出速度（含思考 tokens），第三方近5天动态测量，非官方 SLA",
+        "context_note": "官方写 1M / MAX OUTPUT 384K；max_output 按 384×1024 结构化",
+        "source_urls": [
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ]
+      }
+    }
+  },
+  "missing": [
+    {
+      "model": "kimi-k3.2-flash",
+      "field": "dimensions.cn",
+      "reason": "SuperCLUE 暂无该模型公开分"
+    },
+    {
+      "model": "kimi-k3.2-flash",
+      "field": "dimensions.design",
+      "reason": "DesignArena 无该模型公开分"
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "field": "dimensions.gdp_pdf",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "field": "dimensions.frontier_physics",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "field": "dimensions.cn",
+      "reason": "SuperCLUE 暂无该模型公开分"
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "field": "dimensions.design",
+      "reason": "DesignArena 无该模型公开分"
+    },
+    {
+      "model": "minimax-m4",
+      "field": "dimensions.cn",
+      "reason": "SuperCLUE 暂无该模型公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.aa_briefcase",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.automation_bench",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.gdp_pdf",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.frontier_code",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.terminal_bench",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.tb_science",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.frontier_physics",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.omniscience",
+      "reason": "AA 无该评测公开分：缺 omniscience_accuracy、omniscience_non_hallucination"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.hle_diamond",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.webdev",
+      "reason": "LMArena WebDev 无该模型公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.cn",
+      "reason": "SuperCLUE 暂无该模型公开分"
+    },
+    {
+      "model": "qwen3.8-flash",
+      "field": "dimensions.design",
+      "reason": "DesignArena 无该模型公开分"
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "field": "dimensions.cn",
+      "reason": "SuperCLUE 暂无该模型公开分"
+    },
+    {
+      "model": "qwen4-max",
+      "field": "dimensions.design",
+      "reason": "DesignArena 无该模型公开分"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "field": "dimensions.gdp_pdf",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "field": "dimensions.frontier_physics",
+      "reason": "AA 无该评测公开分"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "field": "dimensions.cn",
+      "reason": "SuperCLUE 暂无该模型公开分"
+    }
+  ],
+  "local_contract_tests": {
+    "2026-12-28": {
+      "minimax-m3.1-flash": "tool_calls OK (HTTP 200, name=read_file)",
+      "minimax-m4": "tool_calls OK (HTTP 200, name=read_file)"
+    }
+  },
+  "resolved": [
+    {
+      "model": "minimax-m3.1-flash",
+      "field": "limits.supports_tools",
+      "resolved_at": "2026-12-28",
+      "value": true,
+      "method": "local_contract_test",
+      "evidence": "对 /v1/chat/completions 发带 1 个 function tool 的最小请求（max_tokens=256，tool_choice=auto）：HTTP 200，返回 tool_calls（function.name=read_file，arguments 合法），finish_reason=tool_calls。脚本 internal-contract-test (not shipped)"
+    },
+    {
+      "model": "minimax-m4",
+      "field": "limits.supports_tools",
+      "resolved_at": "2026-12-28",
+      "value": true,
+      "method": "local_contract_test",
+      "evidence": "对 /v1/chat/completions 发带 1 个 function tool 的最小请求（max_tokens=256，tool_choice=auto）：HTTP 200，返回 tool_calls（function.name=read_file，arguments 合法），finish_reason=tool_calls。脚本 internal-contract-test (not shipped)"
+    }
+  ]
+}

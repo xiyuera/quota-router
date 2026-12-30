@@ -1,0 +1,54 @@
+name: quota-router
+kind: standalone
+version: 1.1.0
+description: Four-provider quota, subscription usage and cash cost center with a companion model-provider hook package
+author: quota-router
+license: MIT
+requires_hermes: ">=1.1.2"
+provides_model_providers:
+  - provider
+provides_tools:
+  - cost_center_overview
+  - cost_center_spend
+provides_hooks:
+  - pre_llm_call
+  - post_compaction
+provides_middleware:
+  - llm_request
+
+config_schema:
+  accent_color:
+    type: str
+    default: ""
+    label: Accent colour override
+    description: "留空跟随 Hermes 主题 accent（桌面端 --theme-accent-soft，web --color-accent）；填 #RRGGBB 单独覆盖本插件强调色"
+  capability_refresh_days:
+    type: float
+    default: 7.0
+    label: Capability refresh interval (days)
+    description: "模型能力榜（Artificial Analysis）自动刷新周期，单位天"
+  low_water_pct:
+    type: float
+    default: 20.0
+    label: Low-water mark (% used)
+    description: "已用占比超过该值时候选卡片进入提醒态"
+  default_page:
+    type: str
+    default: "overview"
+    label: Default page
+    description: "成本中心落地页：overview / usage / decisions / capability / settings"
+  show_capability:
+    type: bool
+    default: true
+    label: Show capability board
+    description: "是否显示模型能力区块"
+  show_spend:
+    type: bool
+    default: true
+    label: Show usage & spend
+    description: "是否显示用量与花费区块"
+  show_decisions:
+    type: bool
+    default: true
+    label: Show routing decisions
+    description: "是否显示决策与审计区块"

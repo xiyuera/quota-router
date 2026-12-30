@@ -1,0 +1,104 @@
+{
+  "enabled": true,
+  "timeout_seconds": 2.5,
+  "need_pro_threshold": 0.8,
+  "plan_first": true,
+  "allow_cross_provider_next_turn": true,
+  "respect_manual_switch": true,
+  "blacklist": [
+    "qwen3.8-flash"
+  ],
+  "candidates": [
+    {
+      "provider": "kimi-coding",
+      "model": "k3.2-flash",
+      "tier": "flash",
+      "price": {
+        "in": 2.2,
+        "out": 8.6,
+        "cache": 0.2
+      }
+    },
+    {
+      "provider": "kimi-coding",
+      "model": "k3.1-pro",
+      "tier": "pro",
+      "price": {
+        "in": 14.4,
+        "out": 72.0,
+        "cache": 1.44
+      }
+    },
+    {
+      "provider": "minimax-cn",
+      "model": "MiniMax-M3.1-Flash",
+      "tier": "flash",
+      "price": {
+        "in": 1.08,
+        "out": 4.32,
+        "cache": 0.108
+      }
+    },
+    {
+      "provider": "minimax-cn",
+      "model": "MiniMax-M4",
+      "tier": "pro",
+      "price": {
+        "in": 5.76,
+        "out": 22.32,
+        "cache": 0.36
+      }
+    },
+    {
+      "provider": "alibaba-token-plan-cn",
+      "model": "qwen4-35b-a3b",
+      "tier": "flash",
+      "price": {
+        "in": 0.4,
+        "out": 2.4,
+        "cache": 0.02
+      }
+    },
+    {
+      "provider": "alibaba-token-plan-cn",
+      "model": "qwen3.8-flash",
+      "tier": "flash",
+      "price": {
+        "in": 0.8,
+        "out": 2.7,
+        "cache": 0.1
+      }
+    },
+    {
+      "provider": "alibaba-token-plan-cn",
+      "model": "qwen4-max",
+      "tier": "pro",
+      "price": {
+        "in": 10.0,
+        "out": 30.0,
+        "cache": 1.0
+      }
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "tier": "flash",
+      "price": {
+        "in": 1.0,
+        "out": 4.0,
+        "cache": 0.02
+      }
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "tier": "pro",
+      "price": {
+        "in": 4.5,
+        "out": 13.5,
+        "cache": 0.15
+      }
+    }
+  ],
+  "prefer_current_provider": true
+}

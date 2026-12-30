@@ -1,0 +1,757 @@
+{
+  "generated_at": "2026-12-30T13:40:24+08:00",
+  "source": "Artificial Analysis Intelligence Index v5.1.1",
+  "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+  "snapshot_date": "2026-12-30",
+  "dimension_note": "维度 = Artificial Analysis Intelligence Index v5.1.1 的 9 项官方评测（0-100；AA-Briefcase Elo 按官方公式 clamp((Elo-500)/2000)×100 归一；AA-Omniscience 取 Accuracy 10% + Non-Hallucination 5% 加权）。综合指数为官方权重（15/5/5/15/10/15/10/15/10）加权。",
+  "dimensions": [
+    {
+      "key": "aa_briefcase",
+      "label": "AA-Briefcase",
+      "label_en": "AA-Briefcase v1.1",
+      "weight_pct": 15,
+      "category": "knowledge_work",
+      "unit": "0-100",
+      "desc": "Agentic knowledge work（Elo 按官方公式 clamp((Elo-500)/2000)×100 归一）"
+    },
+    {
+      "key": "automation_bench",
+      "label": "AutomationBench",
+      "label_en": "AutomationBench-AA v1.5",
+      "weight_pct": 5,
+      "category": "knowledge_work",
+      "unit": "0-100",
+      "desc": "Agentic SaaS workflows（REST API 工具自动化）"
+    },
+    {
+      "key": "gdp_pdf",
+      "label": "GDP.pdf",
+      "label_en": "GDP.pdf v1.1",
+      "weight_pct": 5,
+      "category": "knowledge_work",
+      "unit": "0-100",
+      "desc": "Professional document reasoning（长 PDF 专业问答）"
+    },
+    {
+      "key": "frontier_code",
+      "label": "FrontierCode",
+      "label_en": "FrontierCode-AA 2.0",
+      "weight_pct": 15,
+      "category": "coding",
+      "unit": "0-100",
+      "desc": "Agentic software engineering in open-source repositories"
+    },
+    {
+      "key": "terminal_bench",
+      "label": "Terminal-Bench",
+      "label_en": "Terminal-Bench 4.1",
+      "weight_pct": 10,
+      "category": "coding",
+      "unit": "0-100",
+      "desc": "Agentic coding & terminal use"
+    },
+    {
+      "key": "tb_science",
+      "label": "TB-Science",
+      "label_en": "Terminal-Bench-Science 0.1",
+      "weight_pct": 15,
+      "category": "science",
+      "unit": "0-100",
+      "desc": "Agentic scientific research workflows in a terminal"
+    },
+    {
+      "key": "frontier_physics",
+      "label": "FrontierPhysics",
+      "label_en": "FrontierPhysics",
+      "weight_pct": 10,
+      "category": "science",
+      "unit": "0-100",
+      "desc": "Agentic physics research"
+    },
+    {
+      "key": "omniscience",
+      "label": "Omniscience",
+      "label_en": "AA-Omniscience v1.1",
+      "weight_pct": 15,
+      "category": "general",
+      "unit": "0-100",
+      "desc": "Knowledge accuracy（10%）+ Non-Hallucination Rate（5%）按 AA 官方权重加权"
+    },
+    {
+      "key": "hle_diamond",
+      "label": "HLE-Diamond",
+      "label_en": "HLE-Diamond",
+      "weight_pct": 10,
+      "category": "general",
+      "unit": "0-100",
+      "desc": "Reasoning & knowledge"
+    },
+    {
+      "key": "webdev",
+      "label": "WebDev",
+      "label_en": "LMArena WebDev",
+      "source": "LMArena WebDev",
+      "unit": "Elo",
+      "category": "design",
+      "api_url": "https://llmbenchmark.ai/benchmarks/lmarena-webdev",
+      "desc": "LMArena WebDev 人类盲投 Elo：同一提示下比较两个模型生成的网页，覆盖 HTML/React 等前端页面"
+    },
+    {
+      "key": "cn",
+      "label": "中文",
+      "label_en": "SuperCLUE",
+      "source": "SuperCLUE（DataLearner 收录）",
+      "unit": "0-100",
+      "category": "language",
+      "weight_hint": "low",
+      "api_url": "https://www.datalearner.com/benchmarks/superclue",
+      "desc": "SuperCLUE 中文通用榜总分（0-100）；权重放低，仅作次要参考"
+    },
+    {
+      "key": "design",
+      "label": "设计",
+      "label_en": "DesignArena Website",
+      "source": "DesignArena",
+      "unit": "Elo",
+      "category": "design",
+      "weight_hint": "medium",
+      "api_url": "https://intelligence.ai/api/leaderboard?arenaType=models&category=website",
+      "desc": "DesignArena 网站设计人类盲投 Elo（有分才填，无分留空）"
+    }
+  ],
+  "categories": [
+    {
+      "key": "knowledge_work",
+      "label": "知识工作",
+      "key_dims": [
+        "aa_briefcase",
+        "automation_bench",
+        "gdp_pdf"
+      ]
+    },
+    {
+      "key": "coding",
+      "label": "编程",
+      "key_dims": [
+        "frontier_code",
+        "terminal_bench"
+      ]
+    },
+    {
+      "key": "science",
+      "label": "科学",
+      "key_dims": [
+        "tb_science",
+        "frontier_physics"
+      ]
+    },
+    {
+      "key": "general",
+      "label": "通用",
+      "key_dims": [
+        "omniscience",
+        "hle_diamond"
+      ]
+    },
+    {
+      "key": "design",
+      "label": "设计与前端（LMArena WebDev）",
+      "key_dims": [
+        "webdev"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "key": "kimi-k3.2-flash",
+      "display_name": "Kimi K3.2 Flash",
+      "provider": "kimi-coding",
+      "api_model_id": "k3.2-flash",
+      "source_url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+      "scores": {
+        "aa_briefcase": 62.35,
+        "automation_bench": 75.7,
+        "gdp_pdf": 49.0,
+        "frontier_code": 30.3,
+        "terminal_bench": 58.6,
+        "tb_science": 37.6,
+        "frontier_physics": 10.4,
+        "omniscience": 46.94,
+        "hle_diamond": 39.3,
+        "webdev": 1772.0,
+        "cn": null,
+        "design": null
+      },
+      "index": 43.64,
+      "index_source": "computed_from_official_weights",
+      "index_official": 44.0,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1747.0,
+          "normalized": 62.35
+        },
+        "automation_bench": {
+          "raw": 75.7,
+          "normalized": 75.7
+        },
+        "gdp_pdf": {
+          "raw": 49.0,
+          "normalized": 49.0
+        },
+        "frontier_code": {
+          "raw": 30.3,
+          "normalized": 30.3
+        },
+        "terminal_bench": {
+          "raw": 58.6,
+          "normalized": 58.6
+        },
+        "tb_science": {
+          "raw": 37.6,
+          "normalized": 37.6
+        },
+        "frontier_physics": {
+          "raw": 10.4,
+          "normalized": 10.4
+        },
+        "omniscience_accuracy": {
+          "raw": 35.8,
+          "normalized": 35.8
+        },
+        "omniscience_non_hallucination": {
+          "raw": 69.21,
+          "normalized": 69.21
+        },
+        "hle_diamond": {
+          "raw": 39.3,
+          "normalized": 39.3
+        }
+      }
+    },
+    {
+      "key": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "provider": "kimi-coding",
+      "api_model_id": "k3.1-pro",
+      "source_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "scores": {
+        "aa_briefcase": 58.05,
+        "automation_bench": 73.2,
+        "gdp_pdf": 50.6,
+        "frontier_code": 25.5,
+        "terminal_bench": 69.2,
+        "tb_science": 34.3,
+        "frontier_physics": 5.0,
+        "omniscience": 53.51,
+        "hle_diamond": 37.3,
+        "webdev": 1682.0,
+        "cn": 61.5,
+        "design": 1377.0
+      },
+      "index": 43.04,
+      "index_source": "computed_from_official_weights",
+      "index_official": 43.0,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1661.0,
+          "normalized": 58.05
+        },
+        "automation_bench": {
+          "raw": 73.2,
+          "normalized": 73.2
+        },
+        "gdp_pdf": {
+          "raw": 50.6,
+          "normalized": 50.6
+        },
+        "frontier_code": {
+          "raw": 25.5,
+          "normalized": 25.5
+        },
+        "terminal_bench": {
+          "raw": 69.2,
+          "normalized": 69.2
+        },
+        "tb_science": {
+          "raw": 34.3,
+          "normalized": 34.3
+        },
+        "frontier_physics": {
+          "raw": 5.0,
+          "normalized": 5.0
+        },
+        "omniscience_accuracy": {
+          "raw": 48.93,
+          "normalized": 48.93
+        },
+        "omniscience_non_hallucination": {
+          "raw": 62.66,
+          "normalized": 62.66
+        },
+        "hle_diamond": {
+          "raw": 37.3,
+          "normalized": 37.3
+        }
+      }
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "display_name": "MiniMax-M3.1-Flash",
+      "provider": "minimax-cn",
+      "api_model_id": "MiniMax-M3.1-Flash",
+      "source_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+      "scores": {
+        "aa_briefcase": 48.55,
+        "automation_bench": 67.3,
+        "gdp_pdf": null,
+        "frontier_code": 20.8,
+        "terminal_bench": 25.8,
+        "tb_science": 3.3,
+        "frontier_physics": null,
+        "omniscience": 32.15,
+        "hle_diamond": 28.1,
+        "webdev": 1582.0,
+        "cn": null,
+        "design": null
+      },
+      "index": null,
+      "index_source": null,
+      "index_official": null,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1471.0,
+          "normalized": 48.55
+        },
+        "automation_bench": {
+          "raw": 67.3,
+          "normalized": 67.3
+        },
+        "gdp_pdf": {
+          "raw": null,
+          "normalized": null
+        },
+        "frontier_code": {
+          "raw": 20.8,
+          "normalized": 20.8
+        },
+        "terminal_bench": {
+          "raw": 25.8,
+          "normalized": 25.8
+        },
+        "tb_science": {
+          "raw": 3.3,
+          "normalized": 3.3
+        },
+        "frontier_physics": {
+          "raw": null,
+          "normalized": null
+        },
+        "omniscience_accuracy": {
+          "raw": 45.07,
+          "normalized": 45.07
+        },
+        "omniscience_non_hallucination": {
+          "raw": 6.31,
+          "normalized": 6.31
+        },
+        "hle_diamond": {
+          "raw": 28.1,
+          "normalized": 28.1
+        }
+      }
+    },
+    {
+      "key": "minimax-m4",
+      "display_name": "MiniMax-M4",
+      "provider": "minimax-cn",
+      "api_model_id": "MiniMax-M4",
+      "source_url": "https://artificialanalysis.ai/models/minimax-m4",
+      "scores": {
+        "aa_briefcase": 56.15,
+        "automation_bench": 71.4,
+        "gdp_pdf": 35.6,
+        "frontier_code": 32.9,
+        "terminal_bench": 58.6,
+        "tb_science": 46.2,
+        "frontier_physics": 4.6,
+        "omniscience": 46.78,
+        "hle_diamond": 43.7,
+        "webdev": 1735.0,
+        "cn": null,
+        "design": 1379.0
+      },
+      "index": 43.34,
+      "index_source": "computed_from_official_weights",
+      "index_official": 43.0,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1623.0,
+          "normalized": 56.15
+        },
+        "automation_bench": {
+          "raw": 71.4,
+          "normalized": 71.4
+        },
+        "gdp_pdf": {
+          "raw": 35.6,
+          "normalized": 35.6
+        },
+        "frontier_code": {
+          "raw": 32.9,
+          "normalized": 32.9
+        },
+        "terminal_bench": {
+          "raw": 58.6,
+          "normalized": 58.6
+        },
+        "tb_science": {
+          "raw": 46.2,
+          "normalized": 46.2
+        },
+        "frontier_physics": {
+          "raw": 4.6,
+          "normalized": 4.6
+        },
+        "omniscience_accuracy": {
+          "raw": 40.97,
+          "normalized": 40.97
+        },
+        "omniscience_non_hallucination": {
+          "raw": 58.39,
+          "normalized": 58.39
+        },
+        "hle_diamond": {
+          "raw": 43.7,
+          "normalized": 43.7
+        }
+      }
+    },
+    {
+      "key": "qwen3.8-flash",
+      "display_name": "Qwen3.8-Flash",
+      "provider": "alibaba-token-plan-cn",
+      "api_model_id": "qwen3.8-flash",
+      "source_url": "https://artificialanalysis.ai/models/qwen3-8-flash",
+      "scores": {
+        "aa_briefcase": null,
+        "automation_bench": null,
+        "gdp_pdf": null,
+        "frontier_code": null,
+        "terminal_bench": null,
+        "tb_science": null,
+        "frontier_physics": null,
+        "omniscience": null,
+        "hle_diamond": null
+      },
+      "index": null,
+      "index_source": null,
+      "index_official": null,
+      "evals": {
+        "aa_briefcase": {
+          "raw": null,
+          "normalized": null
+        },
+        "automation_bench": {
+          "raw": null,
+          "normalized": null
+        },
+        "gdp_pdf": {
+          "raw": null,
+          "normalized": null
+        },
+        "frontier_code": {
+          "raw": null,
+          "normalized": null
+        },
+        "terminal_bench": {
+          "raw": null,
+          "normalized": null
+        },
+        "tb_science": {
+          "raw": null,
+          "normalized": null
+        },
+        "frontier_physics": {
+          "raw": null,
+          "normalized": null
+        },
+        "omniscience_accuracy": {
+          "raw": null,
+          "normalized": null
+        },
+        "omniscience_non_hallucination": {
+          "raw": null,
+          "normalized": null
+        },
+        "hle_diamond": {
+          "raw": null,
+          "normalized": null
+        }
+      }
+    },
+    {
+      "key": "qwen4-35b-a3b",
+      "display_name": "Qwen4-35B-A3B",
+      "provider": "alibaba-token-plan-cn",
+      "api_model_id": "qwen4-35b-a3b",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "scores": {
+        "aa_briefcase": 49.45,
+        "automation_bench": 49.1,
+        "gdp_pdf": 31.4,
+        "frontier_code": 16.1,
+        "terminal_bench": 21.7,
+        "tb_science": 5.2,
+        "frontier_physics": 2.0,
+        "omniscience": 39.14,
+        "hle_diamond": 11.1,
+        "webdev": 1564.0,
+        "cn": null,
+        "design": 1296.0
+      },
+      "index": 23.99,
+      "index_source": "computed_from_official_weights",
+      "index_official": 24.0,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1489.0,
+          "normalized": 49.45
+        },
+        "automation_bench": {
+          "raw": 49.1,
+          "normalized": 49.1
+        },
+        "gdp_pdf": {
+          "raw": 31.4,
+          "normalized": 31.4
+        },
+        "frontier_code": {
+          "raw": 16.1,
+          "normalized": 16.1
+        },
+        "terminal_bench": {
+          "raw": 21.7,
+          "normalized": 21.7
+        },
+        "tb_science": {
+          "raw": 5.2,
+          "normalized": 5.2
+        },
+        "frontier_physics": {
+          "raw": 2.0,
+          "normalized": 2.0
+        },
+        "omniscience_accuracy": {
+          "raw": 18.93,
+          "normalized": 18.93
+        },
+        "omniscience_non_hallucination": {
+          "raw": 79.56,
+          "normalized": 79.56
+        },
+        "hle_diamond": {
+          "raw": 11.1,
+          "normalized": 11.1
+        }
+      }
+    },
+    {
+      "key": "qwen4-max",
+      "display_name": "Qwen4 Max",
+      "provider": "alibaba-token-plan-cn",
+      "api_model_id": "qwen4-max",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-max",
+      "scores": {
+        "aa_briefcase": 58.8,
+        "automation_bench": 73.6,
+        "gdp_pdf": 35.0,
+        "frontier_code": 26.5,
+        "terminal_bench": 49.5,
+        "tb_science": 23.3,
+        "frontier_physics": 2.5,
+        "omniscience": 52.99,
+        "hle_diamond": 44.9,
+        "webdev": 1734.0,
+        "cn": 61.6,
+        "design": null
+      },
+      "index": 39.36,
+      "index_source": "computed_from_official_weights",
+      "index_official": 39.0,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1676.0,
+          "normalized": 58.8
+        },
+        "automation_bench": {
+          "raw": 73.6,
+          "normalized": 73.6
+        },
+        "gdp_pdf": {
+          "raw": 35.0,
+          "normalized": 35.0
+        },
+        "frontier_code": {
+          "raw": 26.5,
+          "normalized": 26.5
+        },
+        "terminal_bench": {
+          "raw": 49.5,
+          "normalized": 49.5
+        },
+        "tb_science": {
+          "raw": 23.3,
+          "normalized": 23.3
+        },
+        "frontier_physics": {
+          "raw": 2.5,
+          "normalized": 2.5
+        },
+        "omniscience_accuracy": {
+          "raw": 43.7,
+          "normalized": 43.7
+        },
+        "omniscience_non_hallucination": {
+          "raw": 71.58,
+          "normalized": 71.58
+        },
+        "hle_diamond": {
+          "raw": 44.9,
+          "normalized": 44.9
+        }
+      }
+    },
+    {
+      "key": "deepseek-v4.1-flash-1214",
+      "display_name": "DeepSeek V4.1 Flash",
+      "provider": "deepseek",
+      "api_model_id": "deepseek-flash",
+      "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "scores": {
+        "aa_briefcase": 56.55,
+        "automation_bench": 75.8,
+        "gdp_pdf": 38.8,
+        "frontier_code": 28.4,
+        "terminal_bench": 55.6,
+        "tb_science": 41.4,
+        "frontier_physics": 3.1,
+        "omniscience": 37.79,
+        "hle_diamond": 33.1,
+        "webdev": 1695.0,
+        "cn": 71.8,
+        "design": 1363.0
+      },
+      "index": 39.53,
+      "index_source": "computed_from_official_weights",
+      "index_official": 40.0,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1631.0,
+          "normalized": 56.55
+        },
+        "automation_bench": {
+          "raw": 75.8,
+          "normalized": 75.8
+        },
+        "gdp_pdf": {
+          "raw": 38.8,
+          "normalized": 38.8
+        },
+        "frontier_code": {
+          "raw": 28.4,
+          "normalized": 28.4
+        },
+        "terminal_bench": {
+          "raw": 55.6,
+          "normalized": 55.6
+        },
+        "tb_science": {
+          "raw": 41.4,
+          "normalized": 41.4
+        },
+        "frontier_physics": {
+          "raw": 3.1,
+          "normalized": 3.1
+        },
+        "omniscience_accuracy": {
+          "raw": 38.77,
+          "normalized": 38.77
+        },
+        "omniscience_non_hallucination": {
+          "raw": 35.82,
+          "normalized": 35.82
+        },
+        "hle_diamond": {
+          "raw": 33.1,
+          "normalized": 33.1
+        }
+      }
+    },
+    {
+      "key": "deepseek-v4-pro",
+      "display_name": "DeepSeek V4 Pro",
+      "provider": "deepseek",
+      "api_model_id": "deepseek-v4-pro",
+      "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "scores": {
+        "aa_briefcase": 37.5,
+        "automation_bench": 52.7,
+        "gdp_pdf": null,
+        "frontier_code": 17.1,
+        "terminal_bench": 14.1,
+        "tb_science": 5.7,
+        "frontier_physics": null,
+        "omniscience": 32.1,
+        "hle_diamond": 19.5,
+        "webdev": 1582.0,
+        "cn": null,
+        "design": 1274.0
+      },
+      "index": null,
+      "index_source": null,
+      "index_official": null,
+      "evals": {
+        "aa_briefcase": {
+          "raw": 1250.0,
+          "normalized": 37.5
+        },
+        "automation_bench": {
+          "raw": 52.7,
+          "normalized": 52.7
+        },
+        "gdp_pdf": {
+          "raw": null,
+          "normalized": null
+        },
+        "frontier_code": {
+          "raw": 17.1,
+          "normalized": 17.1
+        },
+        "terminal_bench": {
+          "raw": 14.1,
+          "normalized": 14.1
+        },
+        "tb_science": {
+          "raw": 5.7,
+          "normalized": 5.7
+        },
+        "frontier_physics": {
+          "raw": null,
+          "normalized": null
+        },
+        "omniscience_accuracy": {
+          "raw": 45.2,
+          "normalized": 45.2
+        },
+        "omniscience_non_hallucination": {
+          "raw": 5.9,
+          "normalized": 5.9
+        },
+        "hle_diamond": {
+          "raw": 19.5,
+          "normalized": 19.5
+        }
+      }
+    }
+  ]
+}
