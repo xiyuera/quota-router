@@ -1,5 +1,13 @@
 """Dashboard/Desktop backend mounted at /api/plugins/quota-router."""
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import importlib.util
 import json
@@ -40,8 +48,8 @@ except Exception:  # noqa: BLE001 - join 模块不可用时降级为 pending，�
     outcomes_mod = None
 
 CST = timezone(timedelta(hours=8), name="Asia/Shanghai")
-DEFAULT_DECISIONS_PATH = Path("/opt/share/ops/quota-router/state/route-decisions.jsonl")
-DEFAULT_FEEDBACK_PATH = Path("/opt/share/ops/quota-router/state/route-feedback.jsonl")
+DEFAULT_DECISIONS_PATH = Path(os.path.join(state_dir(), "state", "route-decisions.jsonl"))
+DEFAULT_FEEDBACK_PATH = Path(os.path.join(state_dir(), "state", "route-feedback.jsonl"))
 MAX_DECISIONS = 500
 NOTE_MAX_CHARS = 300
 VERDICTS = frozenset({"reasonable", "unreasonable"})
@@ -152,7 +160,7 @@ def _read_feedback() -> dict[str, dict[str, Any]]:
 def _outcomes_home(home: Any = None) -> str:
     if home:
         return str(home)
-    return os.environ.get("QUOTA_ROUTER_HOME", "/opt/data")
+    return hermes_home()
 
 
 def _join_for_records(records: list[dict[str, Any]], home: Any = None) -> dict[str, dict[str, Any]]:
@@ -314,7 +322,7 @@ def handle_oauth_complete(payload: dict) -> tuple[int, dict]:
     def _refresh_bg():
         try:
             import subprocess
-            script = os.environ.get("QUOTA_ROUTER_COLLECT_SCRIPT", "/opt/data/scripts/quota-state-collect.py")
+            script = os.environ.get("QUOTA_ROUTER_COLLECT_SCRIPT") or os.path.join(hermes_home(), "scripts", "quota-state-collect.py")
             if not os.path.isfile(script):
                 return
             subprocess.run(["python3", script],

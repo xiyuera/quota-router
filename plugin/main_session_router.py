@@ -12,6 +12,14 @@
 - 泛化：所有候选、价格、阈值、路径均从 JSON 配置读取（mtime 变化热加载，无需重启网关）。
 """
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import json
 import logging
@@ -23,10 +31,40 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from hermes_sdk import HookContext
-from hermes_sdk.middleware import MiddlewareContext, ModelRequest, ReplaceRequest
-import hermes_sdk.hooks as hooks
-import hermes_sdk.middleware as mw
+try:  # Hermes 宿主提供；独立运行/CI 无宿主时退回最小桩
+    from hermes_sdk import HookContext
+    from hermes_sdk.middleware import MiddlewareContext, ModelRequest, ReplaceRequest
+    import hermes_sdk.hooks as hooks
+    import hermes_sdk.middleware as mw
+except Exception:  # noqa: BLE001
+    class HookContext:  # type: ignore[no-redef]
+        pass
+
+    class MiddlewareContext:  # type: ignore[no-redef]
+        pass
+
+    class ModelRequest:  # type: ignore[no-redef]
+        pass
+
+    class ReplaceRequest:  # type: ignore[no-redef]
+        def __init__(self, request=None, source=None, reason=None, **kw):
+            self.request = request
+            self.source = source
+            self.reason = reason
+            self.extra = kw
+
+    class _Ns:
+        pass
+
+    hooks = _Ns()  # type: ignore[assignment]
+    hooks.TurnInput = type("TurnInput", (), {})
+    hooks.Compacted = type("Compacted", (), {})
+    hooks.turn = _Ns()
+    hooks.turn.before_start = "turn.before_start"
+    hooks.session = _Ns()
+    hooks.session.compacted = "session.compacted"
+    mw = _Ns()  # type: ignore[assignment]
+    mw.llm_request = "llm_request"
 
 log = logging.getLogger("quota_router.main_session_router")
 
@@ -47,10 +85,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "plan_first": True,
     "prefer_current_provider": True,
     "blacklist": ["qwen3.8-flash", "MiniMax-M3.1-Flash"],
-    "state_db_path": "/opt/data/state.db",
-    "state_json_path": "/opt/share/ops/quota-router/state.json",
-    "matrix_json_path": "/opt/share/ops/quota-router/capability/matrix_public.json",
-    "decision_log_path": "/opt/share/ops/quota-router/main_router_decisions.jsonl",
+    "state_db_path": os.path.join(hermes_home(), "state.db"),
+    "state_json_path": os.path.join(state_dir(), "state.json"),
+    "matrix_json_path": os.path.join(state_dir(), "capability", "matrix_public.json"),
+    "decision_log_path": os.path.join(state_dir(), "main_router_decisions.jsonl"),
     # 默认示例候选池（在配置文件中可用 candidates 完整替换，或传价格/能力备注覆盖）
     "candidates": [
         {"provider": "kimi-coding", "model": "k3.2-flash", "tier": "flash"},
@@ -66,7 +104,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
 }
 
 DEFAULT_CONFIG_PATHS = (
-    "/opt/data/quota-router-main-router.json",
+    os.path.join(hermes_home(), "quota-router-main-router.json"),
 )
 
 _LOCK = threading.Lock()
@@ -118,7 +156,7 @@ def _api_key(cfg: dict[str, Any]) -> str:
     if key:
         return key
     # 兜底读 /opt/data/.env（网关进程若未把 .env 全量 export 到 os.environ）
-    for p in ("/opt/data/.env",):
+    for p in (os.path.join(hermes_home(), ".env"),):
         try:
             for line in Path(p).read_text().splitlines():
                 if line.startswith(env_name + "="):

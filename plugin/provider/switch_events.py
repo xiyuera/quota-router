@@ -12,6 +12,14 @@
 - note 只存人话摘要，不存原始响应体；统一过 sanitize_note 脱敏并截断到 ≤200 字。
 """
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import json
 import logging
@@ -24,7 +32,7 @@ from typing import Any
 log = logging.getLogger("quota_router.switch_events")
 
 CST = timezone(timedelta(hours=8))
-DEFAULT_EVENTS_PATH = Path("/opt/share/ops/quota-router/state/switch-events.jsonl")
+DEFAULT_EVENTS_PATH = Path(os.path.join(state_dir(), "state", "switch-events.jsonl"))
 ENV_EVENTS_PATH = "QUOTA_ROUTER_SWITCH_EVENTS_PATH"
 MAX_BYTES = 5 * 1024 * 1024  # 5MB 自我保护阈值（测试可 monkeypatch 调小）
 NOTE_MAX_CHARS = 200

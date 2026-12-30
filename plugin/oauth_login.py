@@ -7,6 +7,14 @@
 - 原子回写复用 bailian_quota 的 flock 与 _atomic_write_json（0600 + 原属主 uid/gid），并清掉过期 STS 缓存强制重铸。
 """
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import base64
 import hashlib
@@ -19,7 +27,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_CONFIG_DIR = os.environ.get("QUOTA_ROUTER_BAILIAN_CONFIG_DIR", "/opt/data/credentials/bailian")
+DEFAULT_CONFIG_DIR = os.environ.get("QUOTA_ROUTER_BAILIAN_CONFIG_DIR") or os.path.join(hermes_home(), "credentials", "bailian")
 DEFAULT_REDIRECT_URI = "http://127.0.0.1:12345/oauth/callback"
 DEFAULT_SCOPE = "openid /internal/bailian/cli"
 DEFAULT_AUTH_URL = "https://signin.aliyun.com/oauth2/v1/auth"
@@ -57,7 +65,7 @@ def _write_pending(path: pathlib.Path, data: dict) -> None:
 
 def _load_module_helper():
     import sys
-    ops = "/opt/share/ops/quota-router"
+    ops = state_dir()
     if ops not in sys.path:
         sys.path.insert(0, ops)
     import bailian_quota  # noqa: E402

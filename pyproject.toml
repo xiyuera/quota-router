@@ -1,0 +1,23 @@
+[project]
+name = "quota-router"
+version = "1.2.0"
+description = "Hermes Agent native plugin: multi-subscription cost center + quota/capability-aware model routing"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "quota-router contributors" }]
+keywords = ["hermes", "hermes-agent", "llm", "quota", "model-routing", "cost-center", "plugin"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Framework :: FastAPI",
+]
+
+# 无独立运行时依赖：作为 Hermes Agent 插件运行，FastAPI 与 hermes_sdk 由宿主提供。
+# 前端构建只需 Node 18+（无 npm 依赖）。
+dependencies = []
+
+[tool.quota-router]
+hermes_plugin = "plugin/plugin.yaml"
+requires_hermes = ">=1.1.2"

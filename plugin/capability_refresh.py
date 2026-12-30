@@ -14,6 +14,14 @@
 触发：`refresh(force=True)`（UI 手动）或 CLI `--auto`（cron 每周兜底）；每次按 generated_at 判断新鲜度。
 """
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import json
 import os
@@ -25,7 +33,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-CAP_DIR = Path(os.environ.get("QUOTA_ROUTER_CAPABILITY_DIR", "/opt/share/ops/quota-router/capability"))
+CAP_DIR = Path(os.environ.get("QUOTA_ROUTER_CAPABILITY_DIR") or os.path.join(state_dir(), "capability"))
 AA_DIMENSIONS_PATH = CAP_DIR / "aa_dimensions.json"
 MATRIX_PUBLIC_PATH = CAP_DIR / "matrix_public.json"
 LAST_REFRESH_PATH = CAP_DIR / "last_refresh.json"

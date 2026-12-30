@@ -4,3 +4,4 @@ __pycache__/
 *.token
 config.json
 state.json
+*.bak-*

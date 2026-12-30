@@ -1,16 +1,24 @@
 """Static configuration and official price snapshots; no runtime network access."""
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import os
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_STATE_PATH = Path("/opt/share/ops/quota-router/state.json")
+DEFAULT_STATE_PATH = Path(os.path.join(state_dir(), "state.json"))
 STATE_PATH_ENV = "QUOTA_ROUTER_STATE_PATH"
 BAILIAN_CONFIG_DIR_ENV = "QUOTA_ROUTER_BAILIAN_CONFIG_DIR"
-DEFAULT_BAILIAN_CONFIG_DIR = "/opt/data/credentials/bailian"
+DEFAULT_BAILIAN_CONFIG_DIR = os.path.join(hermes_home(), "credentials", "bailian")
 BAILIAN_QUOTA_MODULE_ENV = "QUOTA_ROUTER_BAILIAN_QUOTA_MODULE"
-DEFAULT_BAILIAN_QUOTA_MODULE = Path("/opt/share/ops/quota-router/bailian_quota.py")
+DEFAULT_BAILIAN_QUOTA_MODULE = Path(os.path.join(state_dir(), "bailian_quota.py"))
 
 # TODO: replace this provisional constant with a sourced, dated FX snapshot.
 # Until then all CNY-denominated estimates use exactly 1 USD = 7.2 CNY.

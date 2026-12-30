@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a provider adapter, capability board or UI behaviour
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: If you propose a new data source, include the URL and how models map to entries.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

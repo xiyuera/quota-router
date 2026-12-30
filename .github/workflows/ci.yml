@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check (compileall)
+        run: python -m compileall -q plugin scripts tests
+
+      - name: OAuth unit tests (offline)
+        run: python tests/test_oauth_login.py
+
+      - name: Main router tests (host SDK optional)
+        run: python tests/test_main_router.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Frontend build drift check
+        run: |
+          node plugin/frontend/build.mjs
+          git diff --exit-code plugin/dashboard/dist/index.js plugin/desktop/plugin.js
+          node --check plugin/dashboard/dist/index.js
+          node --check plugin/desktop/plugin.js

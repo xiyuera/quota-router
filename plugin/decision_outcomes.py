@@ -7,6 +7,14 @@
   且 task_index 相同，match="time"，属于近似而非精确因果）→ 不匹配（match="none", pending=True）。
 """
 from __future__ import annotations
+try:
+    from qr_paths import hermes_home, state_dir
+except Exception:  # 插件加载时目录可能不在 sys.path 上
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+    hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
 import hashlib
 import json
@@ -165,7 +173,8 @@ def _query_session(cur: Any, disp: float, completed: Any, cache: dict[str, list]
     return rows
 
 
-def join_outcomes(decisions: list[dict[str, Any]], home: str = "/opt/data") -> dict[str, dict[str, Any]]:
+def join_outcomes(decisions: list[dict[str, Any]], home: str | None = None) -> dict[str, dict[str, Any]]:
+    home = home or hermes_home()
     """返回 {decision_id: outcome}；未匹配项为 {pending: True, match: 'none'}。
 
     任何异常（库不存在、锁冲突、schema 不符、权限不足）一律降级返回 {}，绝不抛出。
@@ -173,7 +182,7 @@ def join_outcomes(decisions: list[dict[str, Any]], home: str = "/opt/data") -> d
     try:
         if not isinstance(decisions, list):
             return {}
-        db_path = os.path.join(str(home or "/opt/data"), "state.db")
+        db_path = os.path.join(str(home), "state.db")
         if not os.path.isfile(db_path):
             return {}
 
