@@ -31,8 +31,16 @@ from zoneinfo import ZoneInfo
 SH_TZ = ZoneInfo("Asia/Shanghai")
 CST = timezone(timedelta(hours=8))
 TZ_NAME = "Asia/Shanghai"
-DB_PATH = os.environ.get("QUOTA_ROUTER_DB_PATH", "/opt/data/state.db")
-ENV_PATH = "/opt/data/.env"
+def _default_home() -> str:
+    for key in ("QUOTA_ROUTER_HOME", "HERMES_HOME"):
+        v = os.environ.get(key)
+        if v:
+            return os.path.expanduser(v)
+    return "/opt/data" if os.path.isdir("/opt/data") else os.path.expanduser("~/.hermes")
+
+
+DB_PATH = os.environ.get("QUOTA_ROUTER_DB_PATH") or os.path.join(_default_home(), "state.db")
+ENV_PATH = os.path.join(_default_home(), ".env")
 STATE_PATH = pathlib.Path("/opt/share/ops/quota-router/state.json")
 RECEIPT = pathlib.Path("/opt/data/cache/quota-probe/last.json")
 BL_CONFIG_DIR = "/opt/data/credentials/bailian"

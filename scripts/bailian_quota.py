@@ -33,7 +33,16 @@ import urllib.parse
 import urllib.request
 import uuid
 
-DEFAULT_CONFIG_DIR = os.environ.get("QUOTA_ROUTER_BAILIAN_CONFIG_DIR", "/opt/data/credentials/bailian")
+def _default_home() -> str:
+    for key in ("QUOTA_ROUTER_HOME", "HERMES_HOME"):
+        v = os.environ.get(key)
+        if v:
+            return os.path.expanduser(v)
+    return "/opt/data" if os.path.isdir("/opt/data") else os.path.expanduser("~/.hermes")
+
+
+DEFAULT_CONFIG_DIR = os.environ.get("QUOTA_ROUTER_BAILIAN_CONFIG_DIR") or os.path.join(
+    _default_home(), "credentials", "bailian")
 CLIENT_ID_DEFAULT = "4001958595402383681"
 OAUTH_BASE_DEFAULT = "https://oauth.aliyun.com"
 CONSOLE_HOST_DEFAULT = "bailian-cs.console.aliyun.com"
@@ -340,7 +349,7 @@ class BailianQuotaClient:
                 if p.is_file():
                     os.chmod(p, 0o600)
             env = dict(os.environ, BAILIAN_CONFIG_DIR=str(tmpdir),
-                       PATH="/opt/data/.local/bin:" + os.environ.get("PATH", ""))
+                       PATH=os.path.join(_default_home(), ".local", "bin") + ":" + os.environ.get("PATH", ""))
             p = subprocess.run(["bl", "usage", "token-plan", "--output", "json"],
                                capture_output=True, text=True, timeout=45, env=env)
             obj = json.loads(p.stdout) if p.stdout.strip().startswith("{") else None

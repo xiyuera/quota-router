@@ -65,9 +65,10 @@ def _write_pending(path: pathlib.Path, data: dict) -> None:
 
 def _load_module_helper():
     import sys
-    ops = state_dir()
-    if ops not in sys.path:
-        sys.path.insert(0, ops)
+    from pathlib import Path
+    for cand in (state_dir(), str(Path(__file__).resolve().parent.parent / "scripts")):
+        if cand and cand not in sys.path:
+            sys.path.insert(0, cand)
     import bailian_quota  # noqa: E402
     return bailian_quota
 
