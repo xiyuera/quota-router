@@ -1,5 +1,5 @@
 """Dashboard/Desktop backend mounted at /api/plugins/quota-router."""
-# provider console links: per-provider console_url on cards (kimi/minimax/bailian/deepseek + env override)
+# provider console links: per-provider console_url on cards (kimi code plan console URL fixed)
 from __future__ import annotations
 try:
     from qr_paths import hermes_home, state_dir

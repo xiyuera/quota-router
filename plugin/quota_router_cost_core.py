@@ -63,7 +63,7 @@ SUBSCRIPTION_KEYS = frozenset(spec["key"] for spec in PROVIDER_SPECS if spec["ki
 # 每个 provider 的「打开控制台」地址；可用环境变量 QUOTA_ROUTER_CONSOLE_URL_<KEY> 或
 # state.json 该 provider 段里的 console_url / credits_console_url 覆盖。
 CONSOLE_URLS = {
-    "kimi": "https://platform.kimi.com/console",
+    "kimi": "https://www.kimi.com/code/console",
     "minimax": "https://platform.minimax.cn/console/plan",
     "bailian": "https://bailian.console.aliyun.com/",
     "deepseek": "https://platform.deepseek.com/usage",
