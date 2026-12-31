@@ -1601,6 +1601,15 @@ function CostCenterDashboard() {
     const [sample, setSample] = React.useState({ sample: false });
     const [busyId, setBusyId] = React.useState(null);
     const [feedbackError, setFeedbackError] = React.useState(null);
+    const [collecting, setCollecting] = React.useState(false);
+
+    function refreshAll() {
+      if (collecting) return;
+      setCollecting(true);
+      api("/refresh", { method: "POST", body: {} })
+        .catch(() => null)
+        .then(() => { setCollecting(false); setRevision((value) => value + 1); });
+    }
 
     React.useEffect(() => {
       let alive = true;
@@ -1714,18 +1723,18 @@ function CostCenterDashboard() {
             h("span", { className: "qr-select" },
               h("select", { name: "days", autoComplete: "off", value: days, onChange: (event) => setDays(Number(event.target.value)) },
                 [[1, "近 24 小时"], [7, "近 7 天"], [30, "近 30 天"], [90, "近 90 天"]].map(([value, label]) => h("option", { key: value, value }, label))))),
-          h("button", { type: "button", disabled: state.loading, onClick: () => setRevision((value) => value + 1) }, state.loading ? "刷新中…" : "刷新"))),
+          h("button", { type: "button", disabled: state.loading || collecting, onClick: refreshAll }, (state.loading || collecting) ? "刷新中…" : "刷新"))),
       h("nav", { className: "qr-primary-nav", role: "tablist", "aria-label": "成本中心导航" },
         qrTabs.map((t) => h("button", { key: t.id, type: "button", role: "tab", "aria-selected": activePage === t.id, onClick: () => goPage(t.id) }, t.label))),
       activePage === "overview" && h("p", { className: "qr-overview-link" },
         h("button", { type: "button", className: "qr-btn--sm", onClick: () => goPage("capability") }, "配置模型（模型选型）→")),
-      fresh.stale && h(Notice, { tone: "warning", title: "数据已陈旧" }, "当前显示上次成功采集的结果，刷新只会重读本地快照。"),
+      fresh.stale && h(Notice, { tone: "warning", title: "数据已陈旧" }, "当前显示上次成功采集的结果；点「刷新」会立即重新采集四家额度。"),
       state.healthError && hasData && h(Notice, { tone: "warning", title: "健康状态暂未更新" }, "额度和用量仍可查看；请稍后重试。"),
       state.overviewError && overview && h(Notice, { tone: "warning", title: "额度刷新失败，仍显示上次结果" }, "请稍后重试。"),
       state.loading && !hasData && h(EmptyState, { title: "正在读取额度与用量…" }, "正在读取本地快照与账本。"),
       fatal && h(React.Fragment, null,
         h(EmptyState, { title: "暂时无法读取成本中心" }, "请稍后重试；若持续失败，请检查本地采集与账本状态。"),
-        h("button", { type: "button", onClick: () => setRevision((value) => value + 1) }, "重新读取")),
+        h("button", { type: "button", onClick: refreshAll }, "重新采集")),
       !fatal && activePage === "overview" && overview && h(React.Fragment, null,
         h(Recommendation, { selection: overview.selection || {} }),
         h("section", { className: "qr-section", "aria-labelledby": "qr-provider-title" },

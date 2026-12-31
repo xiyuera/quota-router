@@ -1,5 +1,5 @@
 """Dashboard/Desktop backend mounted at /api/plugins/quota-router."""
-# cost display unified to CNY (ledger USD converted at 7.2); console_url card-level only
+# cost CNY unified; POST /refresh runs the collector; console_url card-level only
 from __future__ import annotations
 try:
     from qr_paths import hermes_home, state_dir
@@ -439,6 +439,23 @@ class Backend:
                 return _load_capability_refresh().refresh(force=True)
             except Exception as exc:  # noqa: BLE001
                 return {"ok": False, "errors": [f"capability 刷新失败：{type(exc).__name__}: {exc}"]}
+
+        @router.post("/refresh")
+        def post_refresh() -> dict:
+            """立即跑一次额度采集脚本并回读（top 栏「刷新」按钮调用）。"""
+            script = os.environ.get("QUOTA_ROUTER_COLLECT_SCRIPT") or os.path.join(
+                hermes_home(), "scripts", "quota-state-collect.py")
+            if not os.path.isfile(script):
+                return {"ok": False, "error": "未找到额度采集脚本：" + script}
+            try:
+                import subprocess
+                import sys as _sys
+                cp = subprocess.run([_sys.executable or "python3", script],
+                                    capture_output=True, text=True, timeout=90)
+            except Exception as exc:  # noqa: BLE001
+                return {"ok": False, "error": f"采集失败：{type(exc).__name__}: {exc}"}
+            out = ((cp.stdout or "") + (cp.stderr or "")).strip()
+            return {"ok": cp.returncode == 0, "returncode": cp.returncode, "tail": out[-400:]}
 
         return router
 
