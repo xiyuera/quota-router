@@ -10,8 +10,12 @@ try:
     from qr_paths import hermes_home, state_dir
 except Exception:  # 插件加载时目录可能不在 sys.path 上
     import importlib.util as _ilu
-    _spec = _ilu.spec_from_file_location(
-        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    import os as _os
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    _cands = [_os.path.join(_d, 'qr_paths.py'), _os.path.join(_os.path.dirname(_d), 'qr_paths.py'),
+              _os.path.join(_os.path.dirname(_os.path.dirname(_d)), 'qr_paths.py')]
+    _qp = next((p for p in _cands if _os.path.isfile(p)), _cands[0])
+    _spec = _ilu.spec_from_file_location('_qr_paths', _qp)
     _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
     hermes_home, state_dir = _m.hermes_home, _m.state_dir
 

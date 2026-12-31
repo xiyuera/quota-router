@@ -212,6 +212,10 @@
 .qr-card-foot--fixed { margin-top: auto; }
 .qr-detail-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding:0.25rem 0.5rem !important; background: transparent !important; color: var(--qr-muted) !important; font-size: 12px; font-weight: 600; }
 .qr-detail-trigger:hover { color: inherit !important; border-color: var(--qr-muted) !important; }
+.qr-card-actions { display: flex; align-items: center; gap: 8px; }
+.qr-card-actions .qr-detail-trigger { flex: 1 1 auto; }
+.qr-console-link { flex: 0 0 auto; padding: 0.25rem 0.5rem; border: 1px solid var(--qr-line); border-radius: 6px; color: var(--qr-muted); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.qr-console-link:hover { color: inherit; border-color: var(--qr-muted); }
 .qr-detail-trigger[aria-expanded="true"] { color: inherit !important; border-color: var(--qr-muted) !important; background: color-mix(in srgb, var(--qr-muted) 10%, transparent) !important; }
 .qr-chevron { display: inline-block; font-size: 12px; line-height: 1; transition: transform 120ms ease-out; }
 .qr-detail-trigger[aria-expanded="true"] .qr-chevron { transform: rotate(180deg); }
@@ -920,10 +924,12 @@
       isError && h(Notice, { tone: "danger" }, (isBailianCard && /登录态|登录|token|NotLogined|过期|权限/i.test(card.error || "")) ? "百炼套餐查询所需的网页登录态已失效（模型 API Key 不受影响）。点击下方按钮在页面内重新授权即可恢复。" : status.detail),
       isBailianCard && isError ? h("div", { style: { marginTop: 6, marginBottom: 4 } },
         h(BailianReauthButton, { onDone: onRetry })) : null,
-      h("button", {
-        type: "button", className: "qr-detail-trigger", "aria-expanded": open.open,
-        onClick: () => setOpen((value) => ({ open: !value.open })),
-      }, open.open ? "收起明细" : "查看明细"));
+      h("div", { className: "qr-card-actions" },
+        card.console_url && h("a", { className: "qr-console-link", href: card.console_url, target: "_blank", rel: "noreferrer" }, "打开控制台 ↗"),
+        h("button", {
+          type: "button", className: "qr-detail-trigger", "aria-expanded": open.open,
+          onClick: () => setOpen((value) => ({ open: !value.open })),
+        }, open.open ? "收起明细" : "查看明细")));
 
     return h(React.Fragment, null,
       h("article", { className: "qr-provider-card", "data-tone": status.badgeTone, "data-tier": tierForDisplay, "data-preferred": isPreferred ? "true" : "false" },

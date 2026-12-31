@@ -8,8 +8,12 @@ try:
     from qr_paths import hermes_home, state_dir
 except Exception:  # 插件加载时目录可能不在 sys.path 上
     import importlib.util as _ilu
-    _spec = _ilu.spec_from_file_location(
-        '_qr_paths', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'qr_paths.py'))
+    import os as _os
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    _cands = [_os.path.join(_d, 'qr_paths.py'), _os.path.join(_os.path.dirname(_d), 'qr_paths.py'),
+              _os.path.join(_os.path.dirname(_os.path.dirname(_d)), 'qr_paths.py')]
+    _qp = next((p for p in _cands if _os.path.isfile(p)), _cands[0])
+    _spec = _ilu.spec_from_file_location('_qr_paths', _qp)
     _m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
     hermes_home, state_dir = _m.hermes_home, _m.state_dir
 
@@ -55,6 +59,28 @@ PROVIDER_SPECS = (
     {"key": "deepseek", "name": "DeepSeek", "provider": "deepseek", "kind": "payg", "windows": ()},
 )
 SUBSCRIPTION_KEYS = frozenset(spec["key"] for spec in PROVIDER_SPECS if spec["kind"] == "subscription")
+
+# 每个 provider 的「打开控制台」地址；可用环境变量 QUOTA_ROUTER_CONSOLE_URL_<KEY> 或
+# state.json 该 provider 段里的 console_url / credits_console_url 覆盖。
+CONSOLE_URLS = {
+    "kimi": "https://platform.kimi.com/console",
+    "minimax": "https://platform.minimax.cn/console/plan",
+    "bailian": "https://bailian.console.aliyun.com/",
+    "deepseek": "https://platform.deepseek.com/usage",
+}
+
+
+def _console_url(spec: dict[str, Any], section: Any = None) -> str | None:
+    key = str(spec.get("key") or "")
+    if isinstance(section, dict):
+        for field in ("console_url", "credits_console_url"):
+            v = section.get(field)
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+    env = os.environ.get("QUOTA_ROUTER_CONSOLE_URL_" + key.upper())
+    if env and env.strip():
+        return env.strip()
+    return spec.get("console_url") or CONSOLE_URLS.get(key)
 
 
 def state_path() -> Path:
@@ -206,6 +232,7 @@ def _empty_card(spec: dict[str, Any], error: str | None = None) -> dict[str, Any
         "balance": None,
         "cash_today_cny": None,
         "day": None,
+        "console_url": _console_url(spec),
         "pricing": _empty_pricing(),
     }
 
@@ -462,6 +489,7 @@ def _subscription_card(spec: dict[str, Any], section: Any, *, now: datetime | No
     if not isinstance(section, dict):
         return _empty_card(spec, f"缺少 {spec['key']} 对象")
     card = _empty_card(spec)
+    card["console_url"] = _console_url(spec, section)
     errors: list[str] = []
     if section.get("used_unit") != "percent":
         errors.append("used_unit 必须为 percent；拒绝猜测旧 ratio schema")
@@ -520,6 +548,7 @@ def _deepseek_card(spec: dict[str, Any], section: Any, *, now: datetime | None =
     if not isinstance(section, dict):
         return _empty_card(spec, "缺少 deepseek 对象")
     card = _empty_card(spec)
+    card["console_url"] = _console_url(spec, section)
     errors: list[str] = []
     balance = _number(section.get("balance_cny"), minimum=0.0)
     usable = section.get("balance_usable")
