@@ -65,7 +65,7 @@ SUBSCRIPTION_KEYS = frozenset(spec["key"] for spec in PROVIDER_SPECS if spec["ki
 CONSOLE_URLS = {
     "kimi": "https://www.kimi.com/code/console",
     "minimax": "https://platform.minimax.cn/console/plan",
-    "bailian": "https://bailian.console.aliyun.com/",
+    "bailian": "https://bailian.console.aliyun.com/cn-beijing/subscription/token-plan/personal",
     "deepseek": "https://platform.deepseek.com/usage",
 }
 
