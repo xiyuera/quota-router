@@ -312,6 +312,7 @@ def join_outcomes(decisions: list[dict[str, Any]], home: str | None = None) -> d
                     "input_tokens": in_tok,
                     "output_tokens": out_tok,
                     "cost_usd": cost_usd,
+                    "cost_cny": (round(float(cost_usd) * 7.2, 4) if isinstance(cost_usd, (int, float)) else None),
                     "cost_status": r.get("cost_status") if has_result else None,
                     "files_changed": files_changed,
                     "executed_model": executed_model,

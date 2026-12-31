@@ -217,8 +217,6 @@
 .qr-credits__row > span:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qr-credits__value { flex: none; color: inherit; font-size: 12px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .qr-credits__note { color: var(--qr-muted); font-size: 12px; line-height: 1.55; }
-.qr-credits__link { flex: none; color: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--qr-muted); text-underline-offset: 3px; white-space: nowrap; }
-.qr-credits__link:hover { text-decoration: underline; }
 .qr-credits__sub { display: inline-flex; align-items: center; gap:0.5rem; flex-wrap: wrap; }
 
 /* D 段：明细触发器紧随 C/积分段，四卡同位；展开面板位于触发器下方，不推高触发器 */
@@ -707,8 +705,7 @@
         h("span", { title: credits.label || "套餐积分" }, credits.label || "套餐积分"),
         h("strong", { className: "qr-credits__value" }, credits.left_text || "未知")),
       h("div", { className: "qr-credits__row" },
-        h("span", null, "接口不暴露，控制台可见"),
-        credits.console_url ? h("a", { className: "qr-credits__link", href: credits.console_url, target: "_blank", rel: "noreferrer" }, "打开控制台 ↗") : null));
+        h("span", null, "接口不暴露，控制台可见")));
   }
 
   function CreditsDetails({ credits }) {
@@ -971,13 +968,13 @@
     const totals = spend.totals || {};
     return h("div", { className: "qr-summary-grid" },
       h(LayerCard, { title: "订阅内用量", badge: "估算", badgeTone: "neutral",
-        mainLabel: "列表价等值", mainValue: formatMoney(subscription.estimated_savings_usd, "USD"),
+        mainLabel: "列表价等值", mainValue: formatMoney(subscription.estimated_savings_cny, "CNY"),
         compareLabel: "用量规模", compareValue: `${formatInteger(subscription.calls)} 次请求 · ${formatInteger(subscription.total_tokens)} tokens`,
         meta: "订阅内用量按列表价估算，不是订阅账单。" }),
       h(LayerCard, { title: "账本对照（估值 vs 实际）", badge: "不相加", badgeTone: "neutral",
-        mainLabel: "估值", mainValue: formatMoney(ledger.estimated_cost_usd, "USD"),
-        compareLabel: "实际", compareValue: formatMoney(ledger.actual_cost_usd, "USD"),
-        meta: "估值与实际分列，不与人民币现金相加。" }),
+        mainLabel: "估值", mainValue: formatMoney(ledger.estimated_cny, "CNY"),
+        compareLabel: "实际", compareValue: formatMoney(ledger.actual_cny, "CNY"),
+        meta: "账本 USD 原值已按 1 USD=7.2 折算为人民币；估值与实际分列，不与人民币现金相加。" }),
       h(LayerCard, { title: "真实现金支出", badge: "实际", badgeTone: "neutral",
         mainLabel: "今日余额差值", mainValue: formatMoney(cash.observed_today_cny, "CNY"),
         compareLabel: "口径", compareValue: `DeepSeek · ${cash.observed_day || "日期未知"}`,
@@ -989,8 +986,8 @@
   const metricColumns = [
     { key: "calls", label: "请求（次）", numeric: true, format: formatInteger },
     { key: "total_tokens", label: "Tokens", numeric: true, format: formatInteger },
-    { key: "estimated_cost_usd", label: "估值（USD）", numeric: true, format: (value) => formatMoney(value, "USD") },
-    { key: "actual_cost_usd", label: "实际（USD）", numeric: true, format: (value) => formatMoney(value, "USD") },
+    { key: "estimated_cny", label: "估值（CNY）", numeric: true, format: (value) => formatMoney(value, "CNY") },
+    { key: "actual_cny", label: "实际（CNY）", numeric: true, format: (value) => formatMoney(value, "CNY") },
   ];
   function providerName(value) {
     return PROVIDER_NAMES[value] || value || "—";
@@ -1176,7 +1173,7 @@
           kv("耗时", typeof o.duration_seconds === "number" ? `${o.duration_seconds.toFixed(2)} s` : "进行中 / 未产生"),
           kv("API 调用次数", o.api_calls != null ? String(o.api_calls) : "未知"),
           kv("输入 / 输出 token", `${o.input_tokens != null ? formatInteger(o.input_tokens) : "未知"} / ${o.output_tokens != null ? formatInteger(o.output_tokens) : "未知"}`),
-          kv("成本（估值）", typeof o.cost_usd === "number" ? `USD ${o.cost_usd.toFixed(4)}${o.cost_status === "estimated" ? "（估算）" : ""}` : "未知"),
+          kv("成本（估值）", typeof o.cost_cny === "number" ? formatMoney(o.cost_cny, "CNY") + (o.cost_status === "estimated" ? "（估算）" : "") : "未知"),
           kv("变更文件数", o.files_changed != null ? `${o.files_changed} 个` : "未返回"),
           kv("执行模型（来源：sessions）", o.executed_model ? `${o.executed_model}${o.executed_provider ? ` · ${providerShort(o.executed_provider)}` : ""}` : "未匹配到子会话（未知）"),
           kv("与路由选择一致性", o.matches_pick
@@ -1210,7 +1207,7 @@
       elapsed_ms: 388.2, route: { provider: "alibaba-token-plan-cn", model: "qwen4-max", label: "cap:qwen4-max", reasoning_effort: "high" },
       fallback_providers: [{ provider: "kimi-coding", model: "k3.1-pro" }],
       outcome: { delegation_id: "deleg_sample1", batch_state: "completed", task_status: "completed", exit_reason: "stop",
-        duration_seconds: 51.2, api_calls: 6, input_tokens: 12400, output_tokens: 1830, cost_usd: 0, cost_status: "estimated",
+        duration_seconds: 51.2, api_calls: 6, input_tokens: 12400, output_tokens: 1830, cost_cny: 0, cost_status: "estimated",
         files_changed: 2, executed_model: "qwen4-max", executed_provider: "alibaba-token-plan-cn", model_field_reported: "k3.2-flash",
         model_field_conflict: true, matches_pick: true, match: "goal", pending: false, session_ambiguous: false },
     },
@@ -1221,7 +1218,7 @@
       difficulty: "low", decision_path: "classified",
       route: { provider: "alibaba-token-plan-cn", model: "qwen4-max" }, group_used: "plan", elapsed_ms: 1078.9,
       outcome: { delegation_id: "deleg_sample2", batch_state: "completed", task_status: "completed", exit_reason: "stop",
-        duration_seconds: 18.4, api_calls: 3, input_tokens: 5200, output_tokens: 640, cost_usd: 0.0021, cost_status: "estimated",
+        duration_seconds: 18.4, api_calls: 3, input_tokens: 5200, output_tokens: 640, cost_cny: 0.0151, cost_status: "estimated",
         files_changed: 1, executed_model: "qwen4-35b-a3b", executed_provider: "alibaba-token-plan-cn", model_field_reported: "qwen4-35b-a3b",
         model_field_conflict: false, matches_pick: false, match: "goal", pending: false, session_ambiguous: false },
     },

@@ -33,6 +33,7 @@ DEFAULT_STATE_PATH = Path(os.path.join(state_dir(), "state.json"))
 DEFAULT_SWITCH_EVENTS_PATH = Path(os.path.join(state_dir(), "state", "switch-events.jsonl"))
 DEFAULT_HOME = Path(hermes_home())
 CST = timezone(timedelta(hours=8), name="Asia/Shanghai")
+USD_CNY_FX = 7.2  # Hermes 账本以 USD 记账；展示层统一换算为 CNY（与 provider/config.py CNY_PER_USD 一致）
 
 PROVIDER_SPECS = (
     {
@@ -73,10 +74,9 @@ CONSOLE_URLS = {
 def _console_url(spec: dict[str, Any], section: Any = None) -> str | None:
     key = str(spec.get("key") or "")
     if isinstance(section, dict):
-        for field in ("console_url", "credits_console_url"):
-            v = section.get(field)
-            if isinstance(v, str) and v.strip():
-                return v.strip()
+        v = section.get("console_url")
+        if isinstance(v, str) and v.strip():
+            return v.strip()
     env = os.environ.get("QUOTA_ROUTER_CONSOLE_URL_" + key.upper())
     if env and env.strip():
         return env.strip()
@@ -393,7 +393,6 @@ def _base_credits(**extra: Any) -> dict[str, Any]:
         "monthly_charge_limit": None,
         "monthly_used": None,
         "auto_refill_enabled": None,
-        "console_url": None,
         # 口径文案与后端格式化文案（前端直接展示，不自己算账）
         "label": None,
         "note": None,
@@ -469,13 +468,9 @@ def _subscription_credits(key: str, section: dict[str, Any]) -> dict[str, Any]:
         )
     if key == "minimax":
         mm_note = section.get("credits_note") if isinstance(section.get("credits_note"), str) else None
-        console_url = (section.get("credits_console_url")
-                       if isinstance(section.get("credits_console_url"), str) and section.get("credits_console_url")
-                       else "https://platform.minimax.cn/console/plan")
         return _base_credits(
             available=False,
             display_kind="unavailable",
-            console_url=console_url,
             label="M Plan 积分（接口不暴露）",
             note=mm_note or (
                 "官方文档明确 remains_percent 与 /v1/admin/balance 均不包含 M Plan 套餐额度与积分，"
@@ -640,7 +635,7 @@ def overview(*, home: str | Path | None = None, profile: str = "default", now: d
         "errors": errors,
         "cost_semantics": {
             "quota": "订阅额度窗口；plan_exhausted 仅为比例预测，不代表请求被拒",
-            "usage": "订阅内 token/请求用量在 /spend；estimated_cost_usd 仅为估值",
+            "usage": "订阅内 token/请求用量在 /spend；estimated_cny 仅为估值",
             "cash": "只有 DeepSeek 余额差值是本地可得的真实现金口径，币种 CNY",
             "pricing": "标价（刊例单价）vs 有效单价（按 30 天实测缓存命中率加权的输入单价）vs 现金支出（DeepSeek 余额差值或已付订阅套餐费）三者口径不同、不可互相替代",
         },
@@ -745,7 +740,7 @@ def _new_bucket() -> dict[str, float]:
         "calls": 0.0, "input_tokens": 0.0, "output_tokens": 0.0,
         "cache_read_tokens": 0.0, "cache_write_tokens": 0.0,
         "reasoning_tokens": 0.0, "total_tokens": 0.0,
-        "estimated_cost_usd": 0.0, "actual_cost_usd": 0.0,
+        "estimated_cny": 0.0, "actual_cny": 0.0,
         "unknown_calls": 0.0, "unknown_tokens": 0.0, "included_calls": 0.0,
     }
 
@@ -765,8 +760,8 @@ def _add_row(bucket: dict[str, float], row: sqlite3.Row) -> None:
     bucket["cache_write_tokens"] += cache_write
     bucket["reasoning_tokens"] += reasoning
     bucket["total_tokens"] += tokens
-    bucket["estimated_cost_usd"] += _metric(row, "estimated_cost_usd")
-    bucket["actual_cost_usd"] += _metric(row, "actual_cost_usd")
+    bucket["estimated_cny"] += _metric(row, "estimated_cost_usd") * USD_CNY_FX
+    bucket["actual_cny"] += _metric(row, "actual_cost_usd") * USD_CNY_FX
     if row["cost_status"] in (None, "unknown"):
         bucket["unknown_calls"] += calls
         bucket["unknown_tokens"] += tokens
@@ -1068,14 +1063,15 @@ def spend(days: int = 7, *, home: str | Path | None = None, profile: str = "defa
         "by_task": task_items,
         "subscription_usage": {
             **subscription_totals,
-            "estimated_equivalent_usd": subscription_totals["estimated_cost_usd"],
-            "estimated_savings_usd": subscription_totals["estimated_cost_usd"],
+            "estimated_equivalent_cny": subscription_totals["estimated_cny"],
+            "estimated_savings_cny": subscription_totals["estimated_cny"],
             "is_estimate": True,
-            "label": "订阅内用量的等价成本/节省金额仅为 Hermes 估算，不是订阅账单或实际退款",
+            "label": "订阅内用量的等价成本/节省金额仅为 Hermes 估算（CNY，按 1 USD=7.2 折算），不是订阅账单或实际退款",
         },
         "hermes_ledger": {
-            "estimated_cost_usd": totals["estimated_cost_usd"],
-            "actual_cost_usd": totals["actual_cost_usd"],
+            "estimated_cny": totals["estimated_cny"],
+            "actual_cny": totals["actual_cny"],
+            "fx_note": "账本原值以 USD 记账，已按 1 USD = 7.2 CNY 折算为人民币展示",
             "note": "estimated 与 actual 分栏；不对 actual/estimated 使用 COALESCE，不与 CNY 现金相加",
         },
         "cash_expenditure": cash,
@@ -1085,7 +1081,7 @@ def spend(days: int = 7, *, home: str | Path | None = None, profile: str = "defa
         ),
         "cost_semantics": {
             "layer_1": "订阅额度见 /overview 的 used/remaining/reset/near_limit",
-            "layer_2": "订阅内用量为本响应 subscription_usage；美元数为估算",
+            "layer_2": "订阅内用量为本响应 subscription_usage；金额为人民币估算（账本 USD 按 1 USD=7.2 折算）",
             "layer_3": "真实现金支出仅为 cash_expenditure 的 DeepSeek CNY 余额差值",
         },
         "errors": errors,
@@ -1210,9 +1206,9 @@ def format_spend(data: dict[str, Any]) -> str:
     lines = [
         f"近 {data.get('days')} 天用量｜身份={data.get('profile')}｜{data.get('attribution')}",
         f"订阅内用量：{_fmt_int(subscription.get('calls'))} 次请求，{_fmt_int(subscription.get('total_tokens'))} tokens；"
-        f"等价成本/节省约 {_fmt_money(subscription.get('estimated_savings_usd'), 'USD')}（估算，非订阅账单）",
-        f"账本对照（估值 vs 实际）：估值 {_fmt_money(ledger.get('estimated_cost_usd'), 'USD')}，"
-        f"实际 {_fmt_money(ledger.get('actual_cost_usd'), 'USD')}（分栏，不相加）",
+        f"等价成本/节省约 {_fmt_money(subscription.get('estimated_savings_cny'), 'CNY')}（估算，非订阅账单）",
+        f"账本对照（估值 vs 实际，CNY 按 1 USD=7.2 折算）：估值 {_fmt_money(ledger.get('estimated_cny'), 'CNY')}，"
+        f"实际 {_fmt_money(ledger.get('actual_cny'), 'CNY')}（分栏，不相加）",
         f"真实现金支出：DeepSeek {cash.get('observed_day') or '未知日'} "
         f"{_fmt_money(cash.get('observed_today_cny'))}"
         "（余额差值；仅当前采集日）",

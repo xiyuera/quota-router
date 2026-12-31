@@ -1,5 +1,5 @@
 """Dashboard/Desktop backend mounted at /api/plugins/quota-router."""
-# provider console links: per-provider console_url on cards (kimi + bailian token-plan deep links)
+# cost display unified to CNY (ledger USD converted at 7.2); console_url card-level only
 from __future__ import annotations
 try:
     from qr_paths import hermes_home, state_dir
